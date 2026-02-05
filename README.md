@@ -1,46 +1,57 @@
-# Astro Starter Kit: Basics
+# Loschke Stack Boilerplate
 
-```sh
-pnpm create astro@latest -- --template basics
-```
+A modern, minimalist starter template based on Astro, Tailwind v4, Keystatic, Resend, and Umami.
+Optimized for developer experience, performance, and GDPR compliance.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## 🚀 Features
 
-## 🚀 Project Structure
+*   **Astro v5** - Fast static site generation.
+*   **Tailwind CSS v4** - Styling via `@tailwindcss/vite`.
+*   **Keystatic** - Git-based CMS for managing content.
+*   **Umami Analytics** - Privacy-friendly analytics (no cookie banner required).
+*   **Resend** - Email sending for contact forms.
+*   **React** - For interactive components (Contact Form, Keystatic).
+*   **SEO Optimized** - Meta tags, OG images, Sitemap.
 
-Inside of your Astro project, you'll see the following folders and files:
+## 🛠 Setup
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+1.  **Clone & Install**
+    ```bash
+    git clone <repo-url> my-new-project
+    cd my-new-project
+    pnpm install
+    ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+2.  **Environment Variables**
+    Copy `.env.example` to `.env` and fill in your keys:
+    ```bash
+    cp .env.example .env
+    ```
+    *   `RESEND_API_KEY`: Get from [Resend](https://resend.com).
+    *   `PUBLIC_UMAMI_SCRIPT_URL`: Your self-hosted or cloud Umami script URL.
+    *   `PUBLIC_UMAMI_WEBSITE_ID`: Your Website ID.
 
-## 🧞 Commands
+3.  **Run Development Server**
+    ```bash
+    pnpm dev
+    ```
+    Open http://localhost:4321.
 
-All commands are run from the root of the project, from a terminal:
+## ⚙️ Configuration
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
+*   **Site Info:** Edit `src/config.ts` to change the site name, description, and navigation.
+*   **Content:** Manage posts via Keystatic at `/keystatic` (local mode by default).
+*   **Styles:** Edit `src/styles/global.css` or `astro.config.mjs` (Tailwind plugin) for design tokens.
 
-## 👀 Want to learn more?
+## 📄 Pages included
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+*   `src/pages/index.astro` - Landing page.
+*   `src/pages/blog/...` - Blog with overview and post layout.
+*   `src/pages/contact.astro` - Contact form with Resend integration.
+*   `src/pages/datenschutz.astro` - GDPR Privacy Policy (generic template).
+*   `src/pages/impressum.astro` - Imprint (generic template).
+*   `src/pages/404.astro` - Custom error page.
+
+## 📝 License
+
+MIT

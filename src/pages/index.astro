@@ -2,6 +2,7 @@
 import Base from "@layouts/Base.astro";
 import Card from "@components/Card.astro";
 import { getCollection } from "astro:content";
+import { SITE } from "@/config";
 
 const posts = (await getCollection("posts"))
   .filter((post) => !post.data.draft)
@@ -13,18 +14,17 @@ const posts = (await getCollection("posts"))
   .slice(0, 3);
 ---
 
-<Base title="Home" description="AI Transformation Consultant">
+<Base title="Home" description={SITE.description}>
   <section class="max-w-4xl mx-auto space-y-8 py-16 text-center">
     <h1
       class="text-5xl md:text-7xl font-sans font-black text-gray-900 tracking-tight"
     >
-      Willkommen bei Loschke AI
+      {SITE.title}
     </h1>
     <p
       class="font-serif text-2xl text-gray-600 max-w-2xl mx-auto leading-relaxed"
     >
-      Wir gestalten die Zukunft mit künstlicher Intelligenz. Entdecken Sie
-      unsere neuesten Beiträge und Gedanken.
+      {SITE.description}
     </p>
     <div class="flex justify-center gap-4">
       <a
